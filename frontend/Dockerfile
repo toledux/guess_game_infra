@@ -10,4 +10,4 @@ COPY app/frontend/ /app/frontend/
 
 RUN bash -c 'source ~/.nvm/nvm.sh && nvm install 18.17.0 && nvm use 18.17.0 && corepack enable && npm install'
 
-CMD ["bash", "-c", "source ~/.nvm/nvm.sh && nvm use 18.17.0 && export REACT_APP_BACKEND_URL=http://localhost:5000 && yarn start"]
+CMD ["bash", "-c", "source ~/.nvm/nvm.sh && nvm use 18.17.0 && export REACT_APP_BACKEND_URL=${REACT_APP_BACKEND_URL:-http://localhost} && yarn start"]
